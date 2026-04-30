@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Subjects</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container">
+    <%- include('../partials/flash') %>
+    <div class="page-header">
+      <h2>All Subjects</h2>
+      <a href="/subject/new" class="btn">+ Add Subject</a>
+    </div>
+
+    <% if (subjects.length === 0) { %>
+      <p class="empty-msg">No subjects yet. <a href="/subject/new">Add one!</a></p>
+    <% } else { %>
+      <div class="cards-grid">
+        <% for (let subject of subjects) { %>
+          <div class="card">
+            <% if (subject.image) { %>
+              <img src="<%= subject.image %>" alt="<%= subject.subjectName %>" class="card-img"/>
+            <% } else { %>
+              <div class="card-img-placeholder">No Image</div>
+            <% } %>
+            <div class="card-body">
+              <h3><%= subject.subjectName %></h3>
+              <p><strong>Teacher:</strong> <%= subject.teacherName || 'N/A' %></p>
+              <p><strong>Units:</strong> <%= subject.units %></p>
+              <p><strong>Price:</strong> ₹<%= subject.price %></p>
+              <div class="card-actions">
+                <a href="/subject/<%= subject._id %>" class="btn btn-sm">View</a>
+                <a href="/subject/<%= subject._id %>/edit" class="btn btn-sm btn-warning">Edit</a>
+                <form action="/subject/<%= subject._id %>?_method=DELETE" method="POST" style="display:inline;">
+                  <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this subject?')">Delete</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

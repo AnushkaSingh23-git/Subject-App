@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= subject.subjectName %></title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container">
+    <%- include('../partials/flash') %>
+    <div class="detail-card">
+      <% if (subject.image) { %>
+        <img src="<%= subject.image %>" alt="<%= subject.subjectName %>" class="detail-img"/>
+      <% } %>
+      <h2><%= subject.subjectName %></h2>
+      <table class="detail-table">
+        <tr>
+          <th>Price</th>
+          <td>₹<%= subject.price %></td>
+        </tr>
+        <tr>
+          <th>Teacher</th>
+          <td><%= subject.teacherName || 'N/A' %></td>
+        </tr>
+        <tr>
+          <th>Units</th>
+          <td><%= subject.units %></td>
+        </tr>
+        <tr>
+          <th>Created At</th>
+          <td><%= subject.createdAt ? subject.createdAt.toLocaleDateString() : 'N/A' %></td>
+        </tr>
+      </table>
+      <div class="detail-actions">
+        <a href="/subject/<%= subject._id %>/edit" class="btn btn-warning">Edit</a>
+        <form action="/subject/<%= subject._id %>?_method=DELETE" method="POST" style="display:inline;">
+          <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this subject?')">Delete</button>
+        </form>
+        <a href="/subject" class="btn btn-secondary">Back</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

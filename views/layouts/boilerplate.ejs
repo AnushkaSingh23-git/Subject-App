@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SubjectApp</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/subject" class="nav-brand">SubjectApp</a>
+    <div class="nav-links">
+      <% if (currentUser) { %>
+        <a href="/subject/new">Add Subject</a>
+        <span class="user-name">Hello, <%= currentUser.username %></span>
+        <form action="/logout?_method=POST" method="POST" style="display:inline;">
+          <button type="submit" class="btn-link">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/register">Register</a>
+        <a href="/login">Login</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <div class="container">
+    <% if (success && success.length) { %>
+      <div class="flash flash-success"><%= success %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="flash flash-error"><%= error %></div>
+    <% } %>
+
+    <%- body %>
+  </div>
+</body>
+</html>

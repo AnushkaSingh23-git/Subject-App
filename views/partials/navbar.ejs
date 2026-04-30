@@ -1,0 +1,15 @@
+<nav class="navbar">
+  <a href="/subject" class="nav-brand">SubjectApp</a>
+  <div class="nav-links">
+    <% if (currentUser) { %>
+      <a href="/subject/new">Add Subject</a>
+      <span class="user-name">Hello, <%= currentUser.username %></span>
+      <form action="/logout" method="POST" style="display:inline;">
+        <button type="submit" class="btn-link">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/register">Register</a>
+      <a href="/login">Login</a>
+    <% } %>
+  </div>
+</nav>

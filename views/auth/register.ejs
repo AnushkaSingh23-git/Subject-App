@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container">
+    <%- include('../partials/flash') %>
+    <div class="form-card">
+      <h2>Register</h2>
+      <form action="/register" method="POST">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required/>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required/>
+        </div>
+        <div class="form-group">
+          <label for="favSubject">Favourite Subject <span class="required">*</span></label>
+          <input type="text" id="favSubject" name="favSubject" required/>
+        </div>
+        <div class="form-group">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age"/>
+        </div>
+        <div class="form-group">
+          <label for="collegeYear">College Year</label>
+          <input type="number" id="collegeYear" name="collegeYear"/>
+        </div>
+        <div class="form-group">
+          <label for="teacherName">Teacher Name</label>
+          <input type="text" id="teacherName" name="teacherName"/>
+        </div>
+        <button type="submit" class="btn">Register</button>
+      </form>
+      <p>Already have an account? <a href="/login">Login</a></p>
+    </div>
+  </div>
+</body>
+</html>
